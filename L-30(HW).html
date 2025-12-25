@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation in JS</title>
+</head>
+<body>
+    <h1>Form Validation</h1>
+    <form name="myForm" onsubmit="return validateForm()">
+        <label>Enter Name:</label>
+        <input type="text" id="fname">
+        <button type="submit">Submit name</button>
+        <p id="nameMessage" class="message"></p>
+    </form>
+
+    <h1>Age Check</h1>
+    <label>Enter your age (18-50):</label>
+    <input type="number" id="inp" min="18" max="50" required>
+    <button type="submit" onclick="checkAge()">Check Age</button>
+    <p id="res"></p>
+
+    <script>
+        function validateForm(){
+            var x=document.forms['myForm']['fname'].value;
+            if(x==''){
+                document.getElementById("nameMessage").innerHTML="Name must be filled out !"
+                document.getElementById("nameMessage").style.color="red"
+                return false
+            }
+            else{
+                document.getElementById("nameMessage").innerHTML="Name submitted successfully !"
+                document.getElementById("nameMessage").style.color="lime"
+                return false
+            }
+        }
+
+        function checkAge(){
+            var inputObj=document.getElementById("inp")
+            if(!inputObj.checkValidity()){
+                document.getElementById('res').innerHTML=inputObj.validationMessage
+                document.getElementById('res').style.color="red"
+            }
+            else{
+                document.getElementById('res').innerHTML="Login successfull !"
+                document.getElementById('res').style.color="lime"
+            }
+        }
+    </script>
+</body>
+</html>
